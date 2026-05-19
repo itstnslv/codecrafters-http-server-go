@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	fmt.Println("Starting TCP server...")
+	fmt.Println("Started TCP server...")
 
 	l, err := net.Listen("tcp", "0.0.0.0:4221")
 	if err != nil {
@@ -15,9 +15,15 @@ func main() {
 		os.Exit(1)
 	}
 	
-	_, err = l.Accept()
+	conn, err := l.Accept()
 	if err != nil {
 		fmt.Println("Error accepting connection: ", err.Error())
+		os.Exit(1)
+	}
+
+	_, err = fmt.Fprintf(conn, "HTTP/1.1 200 OK\r\n\r\n")
+	if err != nil {
+		fmt.Printf("Error writing a response: %s", err.Error())
 		os.Exit(1)
 	}
 }
